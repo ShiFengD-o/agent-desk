@@ -1,0 +1,12 @@
+node_modules/
+data/
+outputs/
+electron-user-data/
+bridge-token
+*.log
+.env
+.env.*
+!.env.example
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>风动的工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-noise"></div>
+    <div class="shell">
+      <header class="app-header">
+        <div class="brand">
+          <img class="brand-mark" src="file:///D:/桌面/是风动/头像/是风动.jpg" alt="是风动" />
+          <div>
+            <div class="brand-kicker">FENGDONG WORKBENCH</div>
+            <h1>风动的工作台</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="historyBtn" class="ghost" aria-expanded="false" aria-controls="historyModal">历史任务</button>
+          <button id="newWindowBtn" class="ghost">新窗口</button>
+          <button id="newWorkspaceBtn" class="ghost">新工作区</button>
+          <button id="exportStateBtn" class="ghost">导出</button>
+          <button id="importStateBtn" class="ghost">导入</button>
+          <button id="refreshBtn" class="ghost">刷新</button>
+        </div>
+      </header>
+
+      <div id="statusBar" class="status-strip"></div>
+
+      <main class="app-grid">
+        <aside class="rail rail-left">
+          <section class="panel">
+            <div class="section-head">
+              <span>模式</span>
+            </div>
+            <div class="mode-switch">
+              <button id="singleModeBtn" class="mode-btn">单智能体</button>
+              <button id="teamModeBtn" class="mode-btn">协作模式</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <span>工作区</span>
+            </div>
+            <div id="workspaceList" class="stack"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <span>执行对象</span>
+            </div>
+            <div id="agentPickers" class="agent-pills"></div>
+          </section>
+        </aside>
+
+        <section class="center-column">
+          <section class="panel compose-panel">
+            <div class="compose-top">
+              <input id="taskTitle" class="input title-input" placeholder="任务标题" value="新任务" />
+              <div class="compose-actions">
+                <button id="createTaskBtn" class="primary">执行</button>
+                <button id="planTaskBtn" class="ghost">拆解</button>
+                <button id="saveTemplateBtn" class="ghost">存模板</button>
+              </div>
+            </div>
+            <textarea id="taskPrompt" class="textarea prompt-input" rows="7" placeholder="输入任务说明"></textarea>
+
+            <details class="batch-panel">
+              <summary>批量任务</summary>
+              <textarea id="batchPrompt" class="textarea batch-input" rows="6" placeholder="每行一个任务，格式：标题 | 说明"></textarea>
+              <div class="batch-actions">
+                <button id="batchTaskBtn" class="ghost">批量派发</button>
+              </div>
+            </details>
+          </section>
+
+          <section id="boardShell" class="board-shell">
+            <article class="status-box" data-status-open="queued">
+              <div class="status-box-head">
+                <div>
+                  <div class="column-head">待处理</div>
+                  <div id="queueCount" class="status-box-count">0</div>
+                </div>
+                <button class="ghost status-box-trigger" data-status-open="queued">查看</button>
+              </div>
+              <div id="queueColumn" class="status-box-body"></div>
+            </article>
+            <article class="status-box" data-status-open="running">
+              <div class="status-box-head">
+                <div>
+                  <div class="column-head">进行中</div>
+                  <div id="runningCount" class="status-box-count">0</div>
+                </div>
+                <button class="ghost status-box-trigger" data-status-open="running">查看</button>
+              </div>
+              <div id="runningColumn" class="status-box-body"></div>
+            </article>
+            <article class="status-box" data-status-open="review">
+              <div class="status-box-head">
+                <div>
+                  <div class="column-head">审核中</div>
+                  <div id="reviewCount" class="status-box-count">0</div>
+                </div>
+                <button class="ghost status-box-trigger" data-status-open="review">查看</button>
+              </div>
+              <div id="reviewColumn" class="status-box-body"></div>
+            </article>
+            <article class="status-box" data-status-open="completed">
+              <div class="status-box-head">
+                <div>
+                  <div class="column-head">已完成</div>
+                  <div id="doneCount" class="status-box-count">0</div>
+                </div>
+                <button class="ghost status-box-trigger" data-status-open="completed">查看</button>
+              </div>
+              <div id="doneColumn" class="status-box-body"></div>
+            </article>
+            <article class="status-box" data-status-open="risk">
+              <div class="status-box-head">
+                <div>
+                  <div class="column-head">异常</div>
+                  <div id="riskCount" class="status-box-count">0</div>
+                </div>
+                <button class="ghost status-box-trigger" data-status-open="risk">查看</button>
+              </div>
+              <div id="riskColumn" class="status-box-body"></div>
+            </article>
+          </section>
+        </section>
+
+        <aside class="rail rail-right">
+          <section class="panel detail-panel">
+            <div class="section-head">
+              <span>任务详情</span>
+            </div>
+            <div id="taskDetail" class="detail"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <span>动态</span>
+            </div>
+            <div id="messageList" class="message-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <span>模板</span>
+            </div>
+            <div id="templatesPanel" class="stack"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <span>文件</span>
+            </div>
+            <div id="fileBrowser" class="stack"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <button id="settingsFab" class="system-fab" type="button" aria-expanded="false" aria-controls="settingsModal" aria-label="打开系统设置">
+      <span class="system-fab-icon">⚙</span>
+      <span class="system-fab-text">系统</span>
+    </button>
+    <div id="historyModal" class="modal-backdrop" hidden>
+      <div class="modal-shell">
+        <div class="modal-head">
+          <div>
+            <div class="section-head"><span>历史任务</span></div>
+            <div class="meta-text">按时间查看、加载、继续编辑并重新派发</div>
+          </div>
+          <button id="closeHistoryBtn" class="ghost">收起</button>
+        </div>
+        <div class="history-toolbar">
+          <input id="historySearchInput" class="input" placeholder="搜索标题 / 摘要 / 内容" />
+          <select id="historyWorkspaceSelect"></select>
+          <select id="historySortSelect">
+            <option value="updated-desc">最新优先</option>
+            <option value="created-desc">创建时间</option>
+            <option value="title-asc">标题 A-Z</option>
+          </select>
+        </div>
+        <div class="history-grid">
+          <div id="historyList" class="history-list"></div>
+          <div class="history-panel">
+            <div class="task-title">继续编辑</div>
+            <div class="meta-text">修改后可重新派发成一个新任务</div>
+            <div id="historyTaskMeta" class="history-meta"></div>
+            <input id="historyTaskTitle" class="input" placeholder="任务标题" />
+            <textarea id="historyTaskPrompt" class="textarea history-textarea" rows="10" placeholder="任务说明"></textarea>
+            <div class="history-actions">
+              <button id="historySaveBtn" class="ghost">保存修改</button>
+              <button id="historyLoadBtn" class="ghost">载入主编辑器</button>
+              <button id="historyDispatchBtn" class="primary">重新派发</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="statusFocusModal" class="status-focus-backdrop" hidden>
+      <div class="status-focus-shell">
+        <div class="modal-head">
+          <div>
+            <div class="section-head"><span>状态详情</span></div>
+            <div id="statusFocusMeta" class="meta-text">按状态放大查看任务</div>
+          </div>
+          <button id="closeStatusFocusBtn" class="ghost">收起</button>
+        </div>
+        <div class="status-focus-title-row">
+          <div id="statusFocusTitle" class="detail-title">任务状态</div>
+          <div id="statusFocusCount" class="status-box-count">0</div>
+        </div>
+        <div id="statusFocusList" class="status-focus-list"></div>
+      </div>
+    </div>
+    <div id="settingsModal" class="settings-backdrop" hidden>
+      <div class="settings-shell">
+        <div class="modal-head">
+          <div>
+            <div class="section-head"><span>系统设置</span></div>
+            <div class="meta-text">统一管理智能体、Provider、主题与桥接配置</div>
+          </div>
+          <button id="closeSettingsBtn" class="ghost">收起</button>
+        </div>
+        <div id="settingsPanel" class="stack settings-modal-panel"></div>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

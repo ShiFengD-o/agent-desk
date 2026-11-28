@@ -1,0 +1,33 @@
+{
+  "name": "agent-desk",
+  "version": "0.1.0",
+  "description": "Local-first multi-agent workbench with task DAG orchestration and a bidirectional MCP bridge",
+  "main": "main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "ShiFengD-o",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShiFengD-o/agent-desk.git"
+  },
+  "keywords": [
+    "agent",
+    "multi-agent",
+    "electron",
+    "mcp",
+    "orchestration",
+    "codex",
+    "hermes"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron --preserve-symlinks-main .",
+    "mcp": "node mcp-server.js",
+    "verify": "node scripts/verify-workflows.js"
+  },
+  "devDependencies": {
+    "electron": "^25.9.8"
+  }
+}

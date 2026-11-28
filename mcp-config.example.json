@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "agent-desk": {
+      "command": "node",
+      "args": ["<REPO_ROOT>/mcp-server.js"],
+      "env": {
+        "AGENT_DESK_HOME": "<REPO_ROOT>/data",
+        "AGENT_DESK_DATA_DIR": "<REPO_ROOT>/data",
+        "AGENT_DESK_APP_DIR": "<REPO_ROOT>",
+        "AGENT_DESK_BRIDGE_PORT": "17821"
+      }
+    }
+  }
+}
